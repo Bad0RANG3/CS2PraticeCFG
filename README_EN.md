@@ -1,7 +1,7 @@
 # 🎮 CS2 Practice Configuration
 
 [![CS2](https://img.shields.io/badge/CS2-Counter%20Strike%202-orange)](https://www.counter-strike.net/)
-[![Version](https://img.shields.io/badge/version-2.0.1-blue)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.0.3-blue)](CHANGELOG.md)
 [![Author](https://img.shields.io/badge/author-Bad0RANG3-9cf)](https://space.bilibili.com/482966540)
 
 > **A complete, ready-to-use configuration pack for CS2 practice / map studying**: one-command practice server setup, grenade trajectory & impact display, spawn teleportation, knife cycling, and in-game map guides (smoke/flash lineups).
@@ -29,7 +29,7 @@
 
 | Feature | Description | Entry |
 | --- | --- | --- |
-| 🔫 Infinite ammo | Unlimited reserve ammo (`sv_infinite_ammo 2`, includes no-reload mode) | Auto on PT load |
+| 🔫 Infinite ammo | Unlimited reserve ammo (`sv_infinite_ammo 2`; set `1` for no-reload) | Auto on PT load |
 | 🎯 Bullet impacts | Server & client-side hitbox impact display | Auto on PT load |
 | 🧨 Unlimited grenades | Carry up to 5 grenades for endless throw practice | Auto on PT load |
 | 🪢 Rethrow / Clear nades | Rethrow last grenade / clear all grenades instantly | `AG` / `QC` |
@@ -40,7 +40,7 @@
 | 🤖 Bot control | Kick / add / place / crouch / mimic for custom scenarios | `BOT` |
 | 🛡 Full armor | One-key armor refill | `BJ` |
 | 🏁 Spawn teleports | CT/T spawn points for 15 maps | `spawn` |
-| 🗺 Map guides | In-game annotations (lineups) for 7 maps | `guide` |
+| 🗺 Map guides | In-game annotations (lineups) for 7 maps | In-game UI "Load Map Guides" |
 | 🔄 Competitive reset | Restore official competitive settings | `default` |
 
 ---
@@ -102,7 +102,6 @@
 | `BJ` | Bind F1 to refill armor | Run first |
 | `dao` | Cycle knives manually | No bind needed |
 | `spawn` | Enable spawn teleport system | See below |
-| `guide` | Open map guides menu | See below |
 | `showmenu` | Show the feature menu | Always available |
 | `unbindbindings` | Clear all config binds | Always available |
 | `default` | Restore competitive settings | Always available |
@@ -137,10 +136,9 @@ CT1 / T3       ← ③ Teleport with CT1~CT15 / T1~T15
 
 Map guides are **in-game annotations** that show grenade **lineups and aim references** while you practice.
 
-- **Auto-load on map entry**: the PT config enables `annotation_auto_load 1`, so guides appear automatically on maps that have them
-- **Manual load**: type `guide` for the menu, then `load_dust2` etc.; or directly `annotation_load <mapname>`
+- **How to use**: create a practice lobby via the game UI (Play → Practice) with **"Load Map Guides"** enabled, or select the local guide from the in-game Map Guides menu (newer CS2 builds no longer support loading local guides via the `annotation_load` console command)
+- **Limits unlocked**: `PT.cfg` sets `sv_allow_annotations_access_level 2`, `sv_annotation_limits_max_rounds_per_half -1`, and `annotation_auto_load 1`
 - **7 maps bundled**: Dust II, Inferno, Mirage, Nuke, Ancient, Anubis, Overpass
-- **Requirement**: create the practice lobby through the game UI (Play → Practice). Starting a map with the console `map` command breaks annotation loading (`Missing file` error)
 - Data lives in `game/csgo/annotations/local/<map>/` — see [annotations/README.md](annotations/README.md)
 
 ---
@@ -170,7 +168,7 @@ All server cvars live in the `③ Practice server settings` block of `PT.cfg`, e
 3. Add a line to `spawn/spawn.cfg`: `alias "aztec" "exec spawn/aztec.cfg"`
 
 ### Add map guides
-Drop shared annotation files into `game/csgo/annotations/local/<map>/`, then add a matching `load_xxx` alias in `guides_menu.cfg`.
+Drop shared annotation files into `game/csgo/annotations/local/<map>/<map>.txt`, then select them from the in-game Map Guides UI menu.
 
 ---
 
@@ -191,8 +189,8 @@ Type `unbindbindings` to clear all config binds, then edit the bind in `PT.cfg`.
 **Q: `default` says unknown command?**
 Run `exec PT` first (aliases are defined there), or use `exec Default.cfg` directly.
 
-**Q: Map guides fail with a `Missing file` error?**
-Create the practice lobby through the game UI (Play → Practice) — starting a map with the console `map` command prevents the annotation system from resolving the map name. In a normal practice lobby both `annotation_load` and auto-load work fine.
+**Q: Map guides don't load or only show 30 nodes?**
+Create the practice lobby via the game UI (Play → Practice) with **"Load Map Guides"** checked, and select the guide from the in-game menu. Newer CS2 builds no longer load local files via the `annotation_load` console command. `PT.cfg` already sets `sv_allow_annotations_access_level 2` and `sv_annotation_limits_max_rounds_per_half -1` for full access in practice mode.
 
 ---
 
@@ -209,7 +207,6 @@ CS2PraticeCFG/
     │   ├── knife.cfg          #   Knife cycling module (auto-loaded)
     │   ├── Default.cfg        #   Competitive reset (default command)
     │   ├── showmenu.cfg       #   Feature menu display
-    │   ├── guides_menu.cfg    #   Map guides menu
     │   ├── QC.cfg             #   Clear grenades (binds [.])
     │   └── spawn/             #   Spawn teleport system
     │       ├── spawn.cfg      #   Entry: map aliases + name table

@@ -1,7 +1,7 @@
 # 🎮 CS2 练习配置（跑图模式）
 
 [![CS2](https://img.shields.io/badge/CS2-Counter%20Strike%202-orange)](https://www.counter-strike.net/)
-[![Version](https://img.shields.io/badge/version-2.0.1-blue)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.0.3-blue)](CHANGELOG.md)
 [![Author](https://img.shields.io/badge/author-Bad0RANG3-9cf)](https://space.bilibili.com/482966540)
 
 > **为 CS2 跑图 / 练习量身打造的一整套配置文件**：练习服务器参数一键加载、投掷物轨迹与落点显示、出生点传送、刀型循环、地图指南（烟点/道具标注）……开箱即用。
@@ -29,7 +29,7 @@
 
 | 功能 | 说明 | 入口 |
 | --- | --- | --- |
-| 🔫 无限备弹 | 备弹无限（`sv_infinite_ammo 2`，含无需换弹模式） | 加载 PT 自动生效 |
+| 🔫 无限备弹 | 备弹无限（`sv_infinite_ammo 2`，需换弹；改 `1` 为无需换弹） | 加载 PT 自动生效 |
 | 🎯 子弹落点显示 | 服务器与客户端双重命中判定箱显示 | 加载 PT 自动生效 |
 | 🧨 无限道具 | 投掷物携带上限 5 个，随意练习 | 加载 PT 自动生效 |
 | 🪢 重投/清道具 | 一键重投上一次道具、一键清空场上所有投掷物 | `AG` / `QC` |
@@ -40,7 +40,7 @@
 | 🤖 BOT 控制 | 踢出/添加/放置/站蹲/模仿，自定义训练场景 | `BOT` |
 | 🛡 护甲补满 | 一键补满护甲 | `BJ` |
 | 🏁 出生点传送 | 15 张地图的 CT/T 出生点一键传送 | `spawn` |
-| 🗺 地图指南 | 内置 7 张地图的烟点/道具标注 | `guide` |
+| 🗺 地图指南 | 内置 7 张地图的烟点/道具标注 | 游戏内 UI「加载地图指南」 |
 | 🔄 恢复竞技参数 | 一键还原官方竞技模式设置 | `default` |
 
 ---
@@ -102,7 +102,6 @@
 | `BJ` | 绑定 F1 键补满护甲 | 需先执行 |
 | `dao` | 直接手动切换刀型 | 不依赖绑键 |
 | `spawn` | 启用出生点传送系统 | 见下方说明 |
-| `guide` | 打开地图指南菜单 | 见下方说明 |
 | `showmenu` | 显示功能菜单 | 随时可用 |
 | `unbindbindings` | 清除全部绑键 | 随时可用 |
 | `default` | 恢复竞技模式参数 | 随时可用 |
@@ -140,10 +139,9 @@ CT1 / T3       ← ③ 输入 CT1~CT15 / T1~T15 传送
 
 地图指南是游戏内的**地图标注**——在跑图时直接显示烟雾弹、燃烧瓶等投掷物的**落点与瞄准参考**。
 
-- **进图自动加载**：PT 配置已开启 `annotation_auto_load 1`，进入有指南的地图时自动显示，无需手动操作
-- **手动加载**：输入 `guide` 打开指南菜单，再输入 `load_dust2` 等命令；或直接输入 `annotation_load <地图名>`
+- **使用方式**：通过游戏 UI 创建练习房（开始游戏 → 练习），勾选左侧「**加载地图指南**」，或在游戏内菜单的「地图指南」中直接选择本地标注（新版 CS2 已不支持通过控制台 `annotation_load` 直接加载本地文件）
+- **解除限制**：PT 配置已内置 `sv_allow_annotations_access_level 2`、`sv_annotation_limits_max_rounds_per_half -1` 与 `annotation_auto_load 1`
 - **内置 7 张地图**：炙热沙城 II、炼狱小镇、荒漠迷城、核子危机、远古遗迹、阿努比斯、死亡游乐园
-- **使用前提**：必须通过游戏 UI 正常创建练习房间（开始游戏 → 练习）；用控制台 `map` 命令直接开图会导致标注加载失败（`Missing file` 报错）
 - 数据文件位于 `game/csgo/annotations/local/<地图名>/`，详见 [annotations/README.md](annotations/README.md)
 
 ---
@@ -173,7 +171,7 @@ alias "dao1" "subclass_create 515; alias dao dao2; say 已生成刀：蝴蝶刀"
 3. 在 `spawn/spawn.cfg` 的地图别名区添加一行：`alias "aztec" "exec spawn/aztec.cfg"`
 
 ### 添加地图指南
-把他人分享的标注文件放入 `game/csgo/annotations/local/<地图名>/` 下，然后在 `guides_menu.cfg` 中按相同格式添加一行 `load_xxx` 别名。
+把他人分享的标注文件放入 `game/csgo/annotations/local/<地图名>/<地图名>.txt`，进游戏后在练习房 UI「加载地图指南」菜单中即可直接选用。
 
 ---
 
@@ -197,11 +195,8 @@ alias "dao1" "subclass_create 515; alias dao dao2; say 已生成刀：蝴蝶刀"
 **Q：想练习连跳等进阶操作？**
 `PT.cfg` 参数区已使用官匹 VNL 参数，可在加载 PT 后自行追加 `sv_autobunnyhopping 1` 等指令（需要练习房间支持）。
 
-**Q：用 `load_xxx` / `annotation_load` 加载地图指南只加载 30 个节点或加载不出来？**
-请使用**练习模式**建房（开始游戏 → 练习 → 练习模式，左侧勾选“加载地图指南”）。竞技/回防模式对地图指南有硬性限制（每半场前 5 回合、最多 30 个节点），无法通过配置解除；`PT.cfg` 与 `guides_menu.cfg` 已内置 `sv_allow_annotations_access_level 2` 与 `sv_annotation_limits_max_rounds_per_half -1`，在练习模式下可完整加载全部节点。
-
-**Q：地图指南加载报 `Missing file` 错误？**
-请通过游戏 UI 正常创建练习房间（开始游戏 → 练习），不要用控制台 `map` 命令直接开图——后者会导致标注系统无法获取地图名。正常练习房内 `annotation_load` 与自动加载均正常。
+**Q：地图指南只加载 30 个节点或无法加载？**
+请使用**练习模式**建房（开始游戏 → 练习 → 练习模式，左侧勾选“加载地图指南”），或通过游戏内菜单选择本地/创意工坊地图指南。竞技/回防模式对地图指南有硬性限制（每半场前 5 回合、最多 30 个节点）；`PT.cfg` 已内置 `sv_allow_annotations_access_level 2` 与 `sv_annotation_limits_max_rounds_per_half -1`，在练习模式下可完整加载全部节点。新版 CS2 的控制台 `annotation_load` 指令已无法加载本地文件，请直接使用游戏内 UI 菜单。
 
 ---
 
@@ -218,7 +213,6 @@ CS2PraticeCFG/
     │   ├── knife.cfg          #   刀型循环模块（PT 自动加载）
     │   ├── Default.cfg        #   恢复竞技模式参数（default 命令）
     │   ├── showmenu.cfg       #   功能菜单显示
-    │   ├── guides_menu.cfg    #   地图指南菜单
     │   ├── QC.cfg             #   清空投掷物（绑定 [.]）
     │   └── spawn/             #   出生点传送系统
     │       ├── spawn.cfg      #   入口：地图别名 + 对照表

@@ -3,6 +3,20 @@
 本项目所有重要变更都会记录在此文件中。
 格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [2.0.3] - 2026-12-06
+
+### 🔧 修复
+
+- 修复 `PT.cfg` 中 `BOT`、`FOV`、`AG`、`HD`、`BJ` 别名内嵌套双引号导致 `F8`/`F9`/`V`/`,`/`F2`/`F1` 绑键被截断失效的问题（改用辅助别名）
+- 修正 `PT.cfg` 中 `bot_mimic` 切换值（`0 -1` → `0 1`）以及 `sv_infinite_ammo 2` 的注释说明
+- 移除 CS2 中已不存在的 `sv_maxplayers` 指令（`PT.cfg` / `Default.cfg`）
+- 修复 `Default.cfg` 中 `sv_showimpacts_time` 被重置为 `0` 的问题（恢复为默认 `4`）
+- 统一 `spawn/spawn.cfg` 与 `spawn/init_spawns.cfg` 的控制台输出指令为 `echoln`
+
+### 🗑️ 移除
+
+- 彻底移除 `guides_menu.cfg` 与 `guide` 命令（新版 CS2 控制台 `annotation_load` 已无法直接加载本地文件）；保留 `PT.cfg` 中的地图指南权限参数与 `game/csgo/annotations/` 本地标注数据，直接通过游戏内 UI「加载地图指南」菜单使用
+
 ## [2.0.2] - 2026-08-19
 
 ### 🐛 修复（地图指南加载）

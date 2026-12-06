@@ -25,13 +25,10 @@ annotations/
 ## 使用方式
 
 1. 确保本目录已复制到 CS2 的 `game\csgo\` 下（与 `cfg` 目录同级）
-2. **通过游戏 UI 正常创建练习房间**（开始游戏 → 练习），不要用控制台 `map` 命令直接开图
-3. 加载 PT 配置（已开启 `annotation_auto_load 1`），进入有指南的地图即**自动显示**；
-   也可以输入 `guide` 打开指南菜单，用 `load_dust2` 等命令手动加载
-4. 或直接在控制台输入 `annotation_load <地图名>` 手动加载
+2. **通过游戏 UI 创建练习房间**（开始游戏 → 练习），勾选左侧「**加载地图指南**」
+3. 进图后在游戏内菜单的「地图指南」中直接选择对应地图的本地标注即可（`PT.cfg` 已内置 `sv_allow_annotations_access_level 2`、`sv_annotation_limits_max_rounds_per_half -1` 与 `annotation_auto_load 1`）
 
-> ⚠️ **注意**：用控制台 `map` 命令直接开图（游戏模式为空）会导致标注加载失败，报
-> `Annotation: Error loading file : Missing file ''`。走游戏 UI 正常流程创建练习房即可解决。
+> ⚠️ **注意**：新版 CS2 已无法通过控制台 `annotation_load` 指令直接加载本地文件（会报 `Missing file ''`），请直接使用游戏内 UI 菜单加载。
 
 ## 创意工坊（可选）
 
@@ -44,7 +41,6 @@ annotations/
 
 ## 补充 / 新增指南
 
-- 把他人分享的标注文件放入 `local/<地图名>/` 目录（文件名需与地图名一致，如 `local/de_vertigo/de_vertigo.txt`）
-- 然后在 `cfg/guides_menu.cfg` 中按相同格式添加一行 `load_xxx` 别名（文件内已有注释示例）
+- 把他人分享的标注文件放入 `local/<地图名>/` 目录（文件名需与地图名一致，如 `local/de_vertigo/de_vertigo.txt`），即可在游戏内 UI 菜单中选用
 - 标注颜色可在 `rgb.txt` 中自定义
 - 想分享自己的指南？游戏内输入 `workshop_annotation_submit <工坊ID>` 提交到创意工坊
